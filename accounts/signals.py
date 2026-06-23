@@ -20,9 +20,6 @@ def create_profile(sender, instance, created, **kwargs):
             referral_code=str(uuid.uuid4())[:8].upper()
         )
 
-        profile.wallet_id = f"ISV{instance.id:06d}"
-        profile.save()
-
         InterestWallet.objects.create(
             user=instance
         )
